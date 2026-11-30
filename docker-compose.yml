@@ -1,0 +1,36 @@
+# Starts Nagara with one command: docker compose up --build
+# Open http://localhost:8080
+
+services:
+  api:
+    build: ./backend
+    environment:
+      PORT: 3001
+      DATA_DIR: /data
+    volumes:
+      - nagara-data:/data
+    healthcheck:
+      test:
+        [
+          "CMD",
+          "node",
+          "-e",
+          "fetch('http://127.0.0.1:3001/api/health').then((r) => process.exit(r.ok ? 0 : 1)).catch(() => process.exit(1))",
+        ]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+      start_period: 8s
+    restart: unless-stopped
+
+  web:
+    build: ./frontend
+    ports:
+      - "8080:80"
+    depends_on:
+      api:
+        condition: service_healthy
+    restart: unless-stopped
+
+volumes:
+  nagara-data:

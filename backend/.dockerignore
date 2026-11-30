@@ -1,0 +1,21 @@
+node_modules
+data
+*.sqlite
+*.sqlite-shm
+*.sqlite-wal
+test
+npm-debug.log
+
+# Environment files and local secrets
+.env
+.env.*
+**/.env
+**/.env.*
+.npmrc
+**/.npmrc
+*.pem
+*.key
+*.p12
+*.pfx
+secrets/
+**/secrets/

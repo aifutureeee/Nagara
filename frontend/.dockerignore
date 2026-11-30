@@ -1,0 +1,17 @@
+node_modules
+dist
+npm-debug.log
+
+# Environment files and local secrets
+.env
+.env.*
+**/.env
+**/.env.*
+.npmrc
+**/.npmrc
+*.pem
+*.key
+*.p12
+*.pfx
+secrets/
+**/secrets/
